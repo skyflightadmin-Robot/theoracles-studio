@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
 
 /* Sphere film: set a YouTube ID to show the embed above the package. */
-const FILM_ID = "";
+const FILM_ID = "95J_daeTuRU";
 ---
 
 <BaseLayout
@@ -27,7 +27,7 @@ const FILM_ID = "";
     {FILM_ID && (
       <div class="tile__embed sphere-film">
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}`}
+          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}?cc_load_policy=1&cc_lang_pref=en`}
           title="Let people see it — mission films by The Oracles"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen></iframe>
