@@ -1,11 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
+
+/* Sphere film: set a YouTube ID to show the embed above the package. */
+const FILM_ID = "";
 ---
 
 <BaseLayout
-  title="Church — Redemption & Revelation · The Oracles"
-  description="Film for the church: ministries, Christian schools, missions, and gatherings. The greatest story ever told, told like we believe it."
+  title="Church and ministry films in Colorado · The Oracles"
+  description="Mission films for churches and ministries on Colorado's Front Range. One shoot day, one story film, three social cuts. Starting at $2,300."
   path="/church"
 >
   <section class="vhero">
@@ -13,15 +16,69 @@ import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
     <!-- max-width widened so this longer headline sets as the same 2-line lockup as the other spheres -->
     <h1 class="vhero__title" style="max-width:21ch;">The greatest story,<br />told like it <span class="accent">matters.</span></h1>
     <p class="law-line">Redemption &amp; Revelation</p>
-    <p class="vhero__sub">
+    <p class="vhero__plain">
+      Mission films that show donors and members what God is doing through your
+      ministry.
+    </p>
+    <p class="sphere-block__work" style="margin-top:1.25rem;">Ministry films · fundraising videos · missions · Colorado&rsquo;s Front Range</p>
+  </section>
+
+  <section class="section section--pitch">
+    {FILM_ID && (
+      <div class="tile__embed sphere-film">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}`}
+          title="Let people see it — mission films by The Oracles"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    )}
+
+    <div class="offer">
+      <div class="price-card">
+        <h2 class="price-card__label">Mission film</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$2,300</p>
+        <ul class="price-card__list">
+          <li>A full day on site, up to 8 hours</li>
+          <li>Director, DP, camera and lighting</li>
+          <li>One story film, 2 to 5 minutes</li>
+          <li>Three short cuts for social</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+        <p class="price-note">A 50% deposit books your date.</p>
+        <a href="/contact" class="btn" style="margin-top:1.75rem;"><span>/ Start a mission film</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div>
+        <p class="eyebrow" id="how">How it works</p>
+        <ol class="steps" aria-labelledby="how">
+          <li class="cap">
+            <p class="cap__num">[ 01 ]</p>
+            <h3 class="cap__title">The call</h3>
+            <p>Tell us what God is doing in your ministry. We listen for the story and plan the day around it.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 02 ]</p>
+            <h3 class="cap__title">The shoot</h3>
+            <p>One day with your people. A director draws out the story. A DP lights it and films it.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 03 ]</p>
+            <h3 class="cap__title">The edit</h3>
+            <p>One story film for your site, your Sunday and your donors. Three short cuts for social.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top">
+    <p class="lead measure" style="margin-bottom:clamp(2.5rem,6vw,4.5rem);">
       God is always writing his story in and through the church. Where you fit
       and how you serve our King is your part of a much larger story. The Oracles
       can tell your part of the story because we love God&rsquo;s story.
     </p>
-    <p class="sphere-block__work" style="margin-top:1.5rem;">Ministry films · fundraising videos · missions</p>
-  </section>
-
-  <section class="section rule-top">
     <p class="eyebrow">Selected work</p>
     <div class="grid-work">
       <article>
@@ -35,6 +92,7 @@ import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Welcome to Urban Skye</h3>
+          <p class="tile__desc">Urban Skye supports ministers whose work doesn&rsquo;t fit inside a local church. This film introduces them to donors and makes the ask.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron · Commissioned by Urban Skye</p>
         </div>
       </article>
@@ -49,6 +107,7 @@ import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">The Gathering — One Gospel</h3>
+          <p class="tile__desc">One Gospel is a network of churches. This film invites people to its yearly gathering in Fort Collins.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron · Commissioned by Urban Skye</p>
         </div>
       </article>
@@ -56,11 +115,11 @@ import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
   </section>
 
   <section class="section rule-top">
-    <figure class="pullquote scroll-quote">
+    <figure class="pullquote scroll-quote" style="margin-top:0;">
       <blockquote>&ldquo;Once again, this is excellent.&rdquo;</blockquote>
       <figcaption>&mdash; Shaun Garman, President &middot; One Gospel</figcaption>
     </figure>
-    <a href="/contact" class="btn"><span>/ Start a film</span><span aria-hidden="true">&rarr;</span></a>
+    <a href="/contact" class="btn"><span>/ Start a mission film</span><span aria-hidden="true">&rarr;</span></a>
   </section>
 
   <ScrollQuoteScript />
