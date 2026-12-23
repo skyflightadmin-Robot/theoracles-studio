@@ -230,6 +230,8 @@ h1, h2, h3 { font-weight: normal; margin: 0; }
    law-line, larger than body so it reads at first glance. */
 .vhero__plain { margin-top: 1.5rem; max-width: 26em; font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.35; font-weight: 500; }
 .section--pitch { padding-top: 0; }
+/* A sphere's pitch film never stands taller than the window, so the whole frame is always in view. */
+.sphere-film { max-width: max(20rem, calc((100vh - 7rem) * 16 / 9)); }
 .offer { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
 .price-card__from { font-family: var(--font-mono); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-muted); margin: 1.25rem 0 0; }
 .price-card__from + .price-card__price { margin-top: 0.25rem; }
