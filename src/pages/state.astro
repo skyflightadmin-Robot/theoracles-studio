@@ -1,25 +1,103 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+/* Sphere film: set a YouTube ID to show the embed above the packages. */
+const FILM_ID = "";
 ---
 
 <BaseLayout
-  title="State — We the People · The Oracles"
-  description="Campaign films, ad spots, and issue documentaries grounded in order, justice, and the public good."
+  title="Campaign spots and issue films in Colorado · The Oracles"
+  description="Campaign spots, event films and issue explainers for candidates and causes on Colorado's Front Range. Starting at $700."
   path="/state"
 >
   <section class="vhero">
     <p class="eyebrow"><span class="num">02</span> &nbsp; State</p>
     <h1 class="vhero__title">By the people,<br />for the <span class="accent">people.</span></h1>
     <p class="law-line">We the People</p>
-    <p class="vhero__sub">
+    <p class="vhero__plain">
+      Campaign spots, event films and issue explainers for candidates and causes.
+    </p>
+    <p class="sphere-block__work" style="margin-top:1.25rem;">Campaign films · civic · issue docs · Colorado&rsquo;s Front Range</p>
+  </section>
+
+  <section class="section section--pitch">
+    {FILM_ID && (
+      <div class="tile__embed sphere-film">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}?cc_load_policy=1&cc_lang_pref=en`}
+          title="Let the state hear it — campaign and issue films by The Oracles"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    )}
+
+    <div class="price-grid price-grid--three">
+      <div class="price-card">
+        <h2 class="price-card__label">Campaign spot</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$1,900</p>
+        <ul class="price-card__list">
+          <li>A half day on site, up to 4 hours</li>
+          <li>Director, DP, camera and lighting</li>
+          <li>One spot, 30 or 60 seconds</li>
+          <li>Three short cuts for social</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h2 class="price-card__label">Event film</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$2,300</p>
+        <ul class="price-card__list">
+          <li>A full day on site, up to 8 hours</li>
+          <li>Director, DP, camera and lighting</li>
+          <li>One film of the event, 1 to 3 minutes</li>
+          <li>Three short cuts for social</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h2 class="price-card__label">Issue explainer</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$700</p>
+        <ul class="price-card__list">
+          <li>No shoot needed</li>
+          <li>Script, animation and voice</li>
+          <li>One explainer, about 20 seconds</li>
+          <li>Sized for phones, sources on screen</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+      </div>
+    </div>
+    <p class="price-note">A 50% deposit books your date.</p>
+    <a href="/contact" class="btn" style="margin-top:1.75rem;text-wrap:balance;"><span>/ Talk about your campaign or cause</span><span aria-hidden="true">&rarr;</span></a>
+
+    <p class="eyebrow" id="how" style="margin-top:clamp(3.5rem,7vw,5.5rem);margin-bottom:0;">How it works</p>
+    <ol class="grid-cap steps-row" aria-labelledby="how">
+      <li class="cap">
+        <p class="cap__num">[ 01 ]</p>
+        <h3 class="cap__title">The call</h3>
+        <p>Tell us about your campaign or cause, who needs to hear it and when they vote. We find the story and plan back from your date.</p>
+      </li>
+      <li class="cap">
+        <p class="cap__num">[ 02 ]</p>
+        <h3 class="cap__title">The shoot</h3>
+        <p>On the trail, at your event or at home. A director draws out the story. A DP lights it and films it. Explainers skip this step.</p>
+      </li>
+      <li class="cap">
+        <p class="cap__num">[ 03 ]</p>
+        <h3 class="cap__title">The edit</h3>
+        <p>One finished film, and three short cuts for social with every shoot. Your &ldquo;paid for by&rdquo; line goes on each one.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section rule-top">
+    <p class="lead measure" style="margin-bottom:clamp(2.5rem,6vw,4.5rem);">
       Adams said, &ldquo;Our Constitution was made only for a moral and religious
       people. It is wholly inadequate to the government of any other.&rdquo;
       Without good stories, we don&rsquo;t keep our republic.
     </p>
-    <p class="sphere-block__work" style="margin-top:1.5rem;">Campaign films · civic · issue docs</p>
-  </section>
-
-  <section class="section rule-top">
     <p class="eyebrow">Selected work</p>
     <div class="grid-work">
       <article>
@@ -33,6 +111,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Social Media — Protect Kids Colorado, Props 133 · 134 · 135</h3>
+          <p class="tile__desc">Six 20-second explainers for three measures on Colorado&rsquo;s 2026 ballot. Voters said yes to all three.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron</p>
         </div>
       </article>
@@ -47,6 +126,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Special Events — RMGO &ldquo;Save our Second&rdquo; Banquet</h3>
+          <p class="tile__desc">Rocky Mountain Gun Owners&rsquo; 30th anniversary banquet: almost 500 guests, with Lauren Boebert and Kyle Rittenhouse on stage. The whole night in about a minute.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron</p>
         </div>
       </article>
@@ -61,6 +141,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Political Ads — Lynda Zamora Wilson</h3>
+          <p class="tile__desc">A 30-second spot. The candidate tells voters who she is, in her own words.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron</p>
         </div>
       </article>
@@ -68,6 +149,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </section>
 
   <section class="section rule-top">
-    <a href="/contact" class="btn" style="margin-top:0;"><span>/ Talk about your race</span><span aria-hidden="true">&rarr;</span></a>
+    <a href="/contact" class="btn" style="margin-top:0;text-wrap:balance;"><span>/ Talk about your campaign or cause</span><span aria-hidden="true">&rarr;</span></a>
   </section>
 </BaseLayout>

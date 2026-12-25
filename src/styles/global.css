@@ -243,6 +243,14 @@ h1, h2, h3 { font-weight: normal; margin: 0; }
 @media (min-width: 900px) {
   .offer { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
 }
+/* Three packages side by side (State). One column until there is room for three. */
+.price-grid--three { grid-template-columns: 1fr; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.steps-row { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.steps-row .cap__num { margin: 0; font-size: var(--text-small); }
+@media (min-width: 1000px) {
+  .price-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .price-grid--three .price-card__price { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+}
 
 /* ---- Form ------------------------------------------------- */
 .form { max-width: 40rem; margin-top: 1rem; }
