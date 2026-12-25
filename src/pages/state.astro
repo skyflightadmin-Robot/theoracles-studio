@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
 
 /* Sphere film: set a YouTube ID to show the embed above the packages. Captions stay off by default: this film already shows its spoken lines on screen. */
 const FILM_ID = "SSGnAk3ZE_I";
@@ -149,6 +150,12 @@ const FILM_ID = "SSGnAk3ZE_I";
   </section>
 
   <section class="section rule-top">
-    <a href="/contact" class="btn" style="margin-top:0;text-wrap:balance;"><span>/ Talk about your campaign or cause</span><span aria-hidden="true">&rarr;</span></a>
+    <figure class="pullquote scroll-quote" style="margin-top:0;">
+      <blockquote>&ldquo;Great work!!&rdquo;</blockquote>
+      <figcaption>&mdash; Erin Lee, Executive Director &middot; Protect Kids Colorado</figcaption>
+    </figure>
+    <a href="/contact" class="btn" style="text-wrap:balance;"><span>/ Talk about your campaign or cause</span><span aria-hidden="true">&rarr;</span></a>
   </section>
+
+  <ScrollQuoteScript />
 </BaseLayout>
