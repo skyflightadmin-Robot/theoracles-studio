@@ -1,27 +1,84 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
+
+/* Sphere film: set a YouTube ID to show the embed above the package. Captions stay off by default: this film already shows its spoken lines on screen. */
+const FILM_ID = "6Ma8KvrcfY0";
 ---
 
 <BaseLayout
-  title="Family — Foundation of Society · The Oracles"
-  description="Weddings, legacy and heritage films, family story, and the family home — the household and its lineage, told with care."
+  title="School enrollment films in Colorado · The Oracles"
+  description="Enrollment films for Christian, classical and charter schools on Colorado's Front Range. One shoot day, one story film, three social cuts. Starting at $2,300."
   path="/family"
 >
   <section class="vhero">
     <p class="eyebrow"><span class="num">04</span> &nbsp; Family</p>
     <h1 class="vhero__title">The story a<br />home <span class="accent">carries.</span></h1>
     <p class="law-line">Foundation of Society</p>
-    <p class="vhero__sub">
+    <p class="vhero__plain">
+      Enrollment films that let parents see your school before they visit.
+    </p>
+    <p class="sphere-block__work" style="margin-top:1.25rem;">Education · weddings · protect life · Colorado&rsquo;s Front Range</p>
+  </section>
+
+  <section class="section section--pitch">
+    {FILM_ID && (
+      <div class="tile__embed sphere-film">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}?cc_lang_pref=en`}
+          title="Let families feel it — school enrollment films by The Oracles"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    )}
+
+    <div class="offer">
+      <div class="price-card">
+        <h2 class="price-card__label">Enrollment film</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$2,300</p>
+        <ul class="price-card__list">
+          <li>A full day at your school, up to 8 hours</li>
+          <li>Director, DP, camera and lighting</li>
+          <li>One story film, 1 to 3 minutes</li>
+          <li>Three short cuts for social</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+        <p class="price-note">A 50% deposit books your date.</p>
+        <p class="price-note" style="margin-top:0.5rem;">Extra shoot days are $1,400 each. Reign&rsquo;s film took several.</p>
+        <a href="/contact" class="btn" style="margin-top:1.75rem;"><span>/ Talk about your school</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div>
+        <p class="eyebrow" id="how">How it works</p>
+        <ol class="steps" aria-labelledby="how">
+          <li class="cap">
+            <p class="cap__num">[ 01 ]</p>
+            <h3 class="cap__title">The call</h3>
+            <p>Tell us which families you hope to reach and when they choose a school. We find the story and plan back from that date.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 02 ]</p>
+            <h3 class="cap__title">The shoot</h3>
+            <p>One day at your school, while class is in session. You tell us which students can be on camera, and we film around the rest.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 03 ]</p>
+            <h3 class="cap__title">The edit</h3>
+            <p>One story film for your site and your open house. Three short cuts for social.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule-top">
+    <p class="lead measure" style="margin-bottom:clamp(2.5rem,6vw,4.5rem);">
       The home is where the law is first practiced and the story is first formed.
       Here is where we shape, mold, and nurture the next generation. Let&rsquo;s
       tell stories that build for generations because they&rsquo;re rooted in
       God&rsquo;s unchanging law.
     </p>
-    <p class="sphere-block__work" style="margin-top:1.5rem;">Weddings · protect life · education</p>
-  </section>
-
-  <section class="section rule-top">
     <p class="eyebrow">Selected work</p>
     <div class="grid-work">
       <article>
@@ -35,6 +92,7 @@ import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Reign Christian Academy</h3>
+          <p class="tile__desc">A girl&rsquo;s first day of school, and her second, with the headmaster&rsquo;s own words. It introduces the school in about a minute and a half.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron</p>
         </div>
       </article>
@@ -42,10 +100,19 @@ import ScrollQuoteScript from "../components/ScrollQuoteScript.astro";
   </section>
 
   <section class="section rule-top">
-    <figure class="pullquote scroll-quote">
+    <figure class="pullquote scroll-quote" style="margin-top:0;">
       <blockquote>&ldquo;The team did a great job of creating a story on film that captures the heartbeat of our ministry.&rdquo;</blockquote>
       <figcaption>&mdash; Matt Vlahovich, Headmaster &middot; Reign Christian Academy</figcaption>
     </figure>
+    <a href="/contact" class="btn"><span>/ Talk about your school</span><span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <section class="section rule-top">
+    <p class="lead measure">
+      Getting married, or holding a story your family should keep? We film those
+      too. Tell us the date and we&rsquo;ll build a quote from our
+      <a href="/pricing">rate card</a>.
+    </p>
     <a href="/contact" class="btn"><span>/ Tell your family&rsquo;s story</span><span aria-hidden="true">&rarr;</span></a>
   </section>
 
