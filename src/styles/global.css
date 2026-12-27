@@ -223,17 +223,23 @@ h1, h2, h3 { font-weight: normal; margin: 0; }
 .price-card__list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .price-card__list li { position: relative; padding-left: 1.3rem; font-size: var(--text-body); line-height: 1.5; margin-bottom: 0.5rem; }
 .price-card__list li::before { content: "/"; position: absolute; left: 0; color: var(--color-vermillion-strong); }
-/* Pricing: one wide film on a clock vs twelve tall shorts on a calendar */
-.fmt { --fh: clamp(5rem, 8.5vw, 6.5rem); display: flex; align-items: flex-end; margin-bottom: 1.75rem; }
+/* Pricing: one wide film on a clock vs twelve phone-shaped shorts on a calendar. Stills come from films already on the site. */
+.fmt { --fh: clamp(6rem, 10vw, 7.5rem); display: flex; align-items: flex-end; margin-bottom: 1.75rem; }
 .fmt p { font-family: var(--font-mono); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; color: var(--color-muted); margin: calc(1.4rem - 1em) 0 0; }
-.fmt i { display: block; background: var(--color-ink); border-bottom: 3px solid var(--color-vermillion); }
+.fmt i { position: relative; display: block; overflow: hidden; border: 2px solid var(--color-ink); background-color: var(--color-ink); background-repeat: no-repeat; }
+.fmt i::before { content: ""; position: absolute; background: var(--color-paper); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.fmt i::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; }
 .fmt--film > div { width: calc(var(--fh) * 16 / 9); }
-.fmt--film i { height: var(--fh); }
+.fmt--film i { height: var(--fh); background-image: url(/images/pricing/film.jpg); background-size: cover; background-position: center; }
+.fmt--film i::before { left: 50%; top: 50%; width: 26px; height: 30px; margin: -15px 0 0 -10px; }
+.fmt--film i::after { height: 4px; background: linear-gradient(to right, var(--color-vermillion) 38%, rgba(239, 238, 234, 0.7) 38%); }
 .fmt--film p { display: flex; justify-content: space-between; }
-.fmt--shorts { gap: clamp(0.6rem, 1.6vw, 1.25rem); max-width: 32rem; }
+.fmt--shorts { gap: clamp(0.6rem, 1.6vw, 1.25rem); max-width: 34rem; }
 .fmt--shorts > div { flex: 1; }
 .fmt--shorts > div > div { display: flex; gap: 4px; }
-.fmt--shorts i { flex: 1; aspect-ratio: 9 / 16; }
+.fmt--shorts i { flex: 1; aspect-ratio: 9 / 16; border-radius: 5px; background-image: url(/images/pricing/shorts.jpg); background-size: 1200% 100%; background-position: calc(var(--n) * 100% / 11) 0; }
+.fmt--shorts i::before { left: 3px; bottom: 4px; width: 6px; height: 7px; z-index: 1; }
+.fmt--shorts i::after { height: 40%; background: linear-gradient(transparent, rgba(11, 11, 11, 0.6)); }
 @media (min-width: 720px) { .fmt { height: calc(var(--fh) + 1.4rem); } }
 .price-note { font-family: var(--font-mono); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); margin-top: 1.5rem; max-width: 52ch; line-height: 1.6; }
 
