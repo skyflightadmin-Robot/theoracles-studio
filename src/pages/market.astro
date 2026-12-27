@@ -1,22 +1,118 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+/* Sphere film: set a YouTube ID to show the embed above the package. Captions stay off by default: this film has no spoken words. */
+const FILM_ID = "bwYr6NyFhd4";
 ---
 
 <BaseLayout
-  title="Market — A Collective Garden · The Oracles"
-  description="Business and brand films, commercial real estate, and drone mapping, inspections, and progress work — the SkyFlight craft under the Oracles."
+  title="Business films and shorts in Colorado · The Oracles"
+  description="One story film and a month of shorts for businesses on Colorado's Front Range. A half-day shoot, a film up to 5 minutes, 12 shorts. Starting at $2,700."
   path="/market"
 >
   <section class="vhero">
     <p class="eyebrow"><span class="num">03</span> &nbsp; Market</p>
     <h1 class="vhero__title">Your story<br />goes <span class="accent">here.</span></h1>
     <p class="law-line">A Collective Garden</p>
+    <p class="vhero__plain">
+      A story film and a month of shorts that let customers in before they walk
+      in.
+    </p>
+    <p class="sphere-block__work" style="margin-top:1.25rem;">Brand films · real estate · construction · Colorado&rsquo;s Front Range</p>
+  </section>
+
+  <section class="section section--pitch">
+    {FILM_ID && (
+      <div class="tile__embed sphere-film">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}`}
+          title="Let customers in — a story film and a month of shorts by The Oracles"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    )}
+
+    <div class="offer">
+      <div class="price-card">
+        <h2 class="price-card__label">One film + a month of shorts</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$2,700</p>
+        <ul class="price-card__list">
+          <li>Half a day on site, up to 4 hours</li>
+          <li>Director, DP, camera and lighting</li>
+          <li>One story film, up to 5 minutes</li>
+          <li>12 shorts, 3 a week, formatted 9:16</li>
+          <li>Captions and your brand on every short</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+        <p class="price-note">One time, not monthly. A 50% deposit books your date.</p>
+        <p class="price-note" style="margin-top:0.5rem;">Just the shorts: $2,100. A full day on site instead of half: add $400.</p>
+        <a href="/contact" class="btn" style="margin-top:1.75rem;"><span>/ Talk about your business</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div>
+        <p class="eyebrow" id="how">How it works</p>
+        <ol class="steps" aria-labelledby="how">
+          <li class="cap">
+            <p class="cap__num">[ 01 ]</p>
+            <h3 class="cap__title">The call</h3>
+            <p>Tell us what you do and who you want through the door. We find the story and plan the shorts around it.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 02 ]</p>
+            <h3 class="cap__title">The shoot</h3>
+            <p>Half a day at your shop, your job site or your office. You work, we film.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 03 ]</p>
+            <h3 class="cap__title">The month</h3>
+            <p>One story film for your site. Then three shorts a week for four weeks, captioned, sized for the feed and ready to post.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="section rule-top">
-    <a href="/contact" class="btn" style="margin-top:0;"><span>/ Tell your story</span><span aria-hidden="true">&rarr;</span></a>
-    <div style="margin-top:2rem;">
-      <a href="/state" class="link-slash" style="margin-top:0;">/ See our work</a>
+    <p class="lead measure" style="margin-bottom:clamp(2.5rem,6vw,4.5rem);">
+      The market is a garden we tend together. Your efforts produce. Your
+      clients should see beauty you create. Let us tell that story for you.
+    </p>
+    <p class="eyebrow">Selected work</p>
+    <div class="grid-work">
+      <article>
+        <img class="tile__still" src="/images/market/stehlik.webp" alt="A mechanic with an impact driver, framed as a vertical short inside a wide shot of the shop" width="1600" height="900" loading="lazy" />
+        <div class="tile__meta">
+          <h3 class="tile__title">Stehlik Service and Tire</h3>
+          <p class="tile__desc">One shoot in the shop, cut into vertical clips and shorts in their own colors.</p>
+          <p class="tile__credit">Shorts · DP/Editor Aaron</p>
+        </div>
+      </article>
+      <article>
+        <img class="tile__still" src="/images/market/lokal.webp" alt="A front door framed as a phone screen at the start of a fly-through" width="1600" height="900" loading="lazy" />
+        <div class="tile__meta">
+          <h3 class="tile__title">Lokal Homes</h3>
+          <p class="tile__desc">Progress reels from the air, and drone flights through the front door of new homes.</p>
+          <p class="tile__credit">Shorts · DP/Editor Aaron</p>
+        </div>
+      </article>
+      <article>
+        <img class="tile__still" src="/images/market/four-walls.webp" alt="A city skyline framed as a vertical listing teaser" width="1600" height="900" loading="lazy" />
+        <div class="tile__meta">
+          <h3 class="tile__title">4 Walls That Fit</h3>
+          <p class="tile__desc">A vertical teaser that opens a new listing.</p>
+          <p class="tile__credit">Short · DP/Editor Aaron</p>
+        </div>
+      </article>
     </div>
+  </section>
+
+  <section class="section rule-top">
+    <p class="lead measure">
+      Need a brand film, a listing video or drone work instead? We make those
+      too. Tell us where people will see it and we&rsquo;ll build a quote from
+      our <a href="/pricing">rate card</a>.
+    </p>
+    <a href="/contact" class="btn"><span>/ Talk about your business</span><span aria-hidden="true">&rarr;</span></a>
   </section>
 </BaseLayout>
