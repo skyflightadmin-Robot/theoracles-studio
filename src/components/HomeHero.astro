@@ -69,6 +69,24 @@ const json = JSON.stringify(data).replace(/</g, "\\u003c");
   </noscript>
 </section>
 
+<!-- The five spheres at a glance, in the page itself: where "Find your sphere" lands, and what stands when the scene cannot run. Same list, same prices as the cards. -->
+<section class="sphere-rows" id="spheres" aria-label="The five spheres">
+  <p class="lead">God&rsquo;s law orders every aspect of life — the church, the state, the home, the market, the individual.</p>
+  <ul class="rows">
+    {data.map((d, i) => (
+      <li>
+        <a href={`/${d.slug}`}>
+          <i>0{i + 1}</i>
+          <b>{d.name}</b>
+          <span>{d.line}</span>
+          <em>{d.price}</em>
+          <svg class="ic" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
 <script>
   const hero = document.getElementById("hero")!;
 

@@ -5,6 +5,7 @@ import { eout } from './easing.js';
 
 const Q = new URLSearchParams(location.search), FILM = Q.has('film');
 const REDUCED = !FILM && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let RES = +Q.get('res') || 3; // the most canvas pixels drawn to a CSS pixel. live() lowers it to 2 on a phone whose frames are too heavy (fit); ?res=2 pins it, for tests
 const $ = id => document.getElementById(id);
 const DATA = JSON.parse($('hero-data').textContent); // slug, name, law, line, pitch, price, film, poster: built from the sphere pages by HomeHero.astro
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -60,7 +61,7 @@ const V = { W: 0, H: 0, po: { gx: 0, gy: 0 } };
 
 function resize() {
   const W = canvas.clientWidth, H = canvas.clientHeight; if (!W || !H) return;
-  const ph = isPhone(), dpr = FILM ? (+Q.get('ss') || devicePixelRatio) : Math.min(devicePixelRatio, 2), px = v => Math.round(v * dpr) / dpr;
+  const ph = isPhone(), dpr = FILM ? (+Q.get('ss') || devicePixelRatio) : Math.min(devicePixelRatio, ph ? clamp(Math.sqrt(3e6 / (W * H)), 2, 3) : 2, RES) /* a phone's own pixels, up to 3 while the canvas stays under about 3 million of them (a phone on its side stays nearer 2): at 2 on a 3x screen the small names and globes were soft (Aaron, 2026-12-27) */, px = v => Math.round(v * dpr) / dpr;
   Object.assign(V, { W, H, ph, dpr });
   let top, wide, gap; const B = [0, 0];
   if (ph) { const w = Math.min(W, 600), u = w / 390, m = Math.min(1.3, Math.max(1, u)), band = 65 * m; V.x0 = 0; V.x1 = W; V.y0 = 8; V.y1 = Math.round(H - 26); V.cx = W / 2; V.P = px(300 * u); top = 8 + band;
@@ -197,8 +198,9 @@ const root = quads(1, `varying vec2 q; varying vec4 r,a; void main(){ clip(); ve
 /* the boards. A: glyph, lit, hover, mark?   B: opacity, backing?, how far the letters have sunk into the dark */
 const GL = [...new Set(DATA.flatMap(d => [...d.name.toUpperCase()]))], AC = 6, AH = 240, AW = Math.round(AH * CELL), ARows = Math.ceil((GL.length + N) / AC);
 const tu = { tx: { value: null } };
-const boards = i => quads(SET[i].L + 1, `uniform sampler2D tx; varying vec2 q; varying vec4 r,a,b; void main(){ clip(); vec2 hs=r.zw, e=(hs-abs(q))*vp.z; float al=clamp(e.x+.5,0.,1.)*clamp(e.y+.5,0.,1.)*b.x; if(al<.004) discard; if(b.y>.5){ gl_FragColor=vec4(cI,al); return; }
-  vec2 uv=vec2(.5+q.x/(2.*hs.y*${CELL}),.5-q.y/(2.*hs.y)), g=vec2(mod(a.x,${AC}.),floor(a.x/${AC}.+.001)); float t=abs(q.x)<hs.x?texture2D(tx,vec2((g.x+uv.x)/${AC}.,1.-(g.y+1.-uv.y)/${ARows}.)).r:0.;
+const boards = i => quads(SET[i].L + 1, `#define BIAS -.75
+uniform sampler2D tx; varying vec2 q; varying vec4 r,a,b; void main(){ clip(); vec2 hs=r.zw, e=(hs-abs(q))*vp.z; float al=clamp(e.x+.5,0.,1.)*clamp(e.y+.5,0.,1.)*b.x; if(al<.004) discard; if(b.y>.5){ gl_FragColor=vec4(cI,al); return; }
+  vec2 uv=vec2(.5+q.x/(2.*hs.y*${CELL}),.5-q.y/(2.*hs.y)), g=vec2(mod(a.x,${AC}.),floor(a.x/${AC}.+.001)); float t=abs(q.x)<hs.x?texture2D(tx,vec2((g.x+uv.x)/${AC}.,1.-(g.y+1.-uv.y)/${ARows}.),BIAS).r:0.; /* BIAS: the small names take a sharper level of the sheet than the card picks by itself */
   float ed=min(e.x,e.y)/vp.z, hair=1.-smoothstep(.75,1.25,ed), th=max(1.,.05*hs.y); /* a thin board: its lower edge shows */
   vec3 F=mix(cI*1.25,cV,a.z*(1.-b.z)), U=mix(F,cP,max(t*mix(.62,1.,a.z),hair*mix(.36,.9,a.z))*(1.-b.z));
   vec3 L=mix(cP,a.w>.5?cV:cI,t); L=mix(L,cP*.66,step(hs.y-th,q.y)); gl_FragColor=vec4(mix(U,L,a.y),al); }`, tu);
@@ -420,7 +422,7 @@ function film() {
 function live() {
   const DWELL = 4.2; let S = { t: 0, mt: 0, yaw: 0, slide: 0, sv: 0, lx: 0, ly: 0, cuts: REDUCED, hover: -1, tag: false, hv: [0, 0, 0, 0, 0], vf: 0, film: false, ev: [], fill: 0, px: -1, py: -1, touched: false };
   let paused = REDUCED, attract = !REDUCED, vy = 0, rest = 0, down = null, over = false, onscreen = true, running = false, prev = 0, tx = 0, ty = 0, busyTill = 9, nextAt = isPhone() ? 2.1 : 2.8, frames = 0, live = false;
-  let loaded = false; const cur = () => selOf(S), wake = () => { if (!loaded) return; /* nothing is drawn until the lettering and the pictures are in */ busyTill = S.t + T_MOVE + .1; if (!running && onscreen && !document.hidden) { running = true; prev = 0; requestAnimationFrame(loop); } };
+  let loaded = false, fitted = false; const cur = () => selOf(S), wake = () => { if (!loaded) return; /* nothing is drawn until the lettering and the pictures are in */ busyTill = S.t + T_MOVE + .1; if (!running && onscreen && !document.hidden) { if (!fitted) { fitted = true; fit(); } running = true; prev = 0; requestAnimationFrame(loop); } };
   const push = e => { S.ev.push(e); while (S.ev.length > 2) S.ev.shift(); wake(); };
   const select = i => { if (i === cur()) return; if (S.film) { const had = player.contains(document.activeElement); closeFilm(); if (had && i >= 0) railBtns[i].focus({ preventScroll: true }); } const e = mkEvent(S, i); S.yaw = vy = rest = 0; push(e); };
   const step = d => select(cur() < 0 ? (d > 0 ? 0 : 4) : (cur() + d + 5) % 5);
@@ -477,8 +479,11 @@ function live() {
   new IntersectionObserver(es => { onscreen = es[es.length - 1].intersectionRatio > 0; if (onscreen) wake(); }).observe(hero);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   addEventListener('resize', () => { wake(); });
+  /* a phone draws its own pixels, up to 3 to a CSS pixel. Is a frame light enough for that here? Before the first frame shown, three are drawn and waited for (reading one pixel makes the graphics card finish); if the lightest takes over 12 ms the scene goes back to 2 to a pixel, as it was before 2026-12-27. Measured once: a phone that holds its frames to 30 a second to save its battery is not mistaken for a slow one */
+  const fit = () => { if (Q.has('res') || !V.ph || V.dpr <= 2) return; const gl = renderer.getContext(), one = new Uint8Array(4), cost = () => { const t = performance.now(); applyScene(S); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); return performance.now() - t; };
+    cost(); if (Math.min(cost(), cost(), cost()) > 12) { RES = 2; resize(); } };
   canvas.addEventListener('webglcontextrestored', wake);
-  window.__probe = () => ({ ...where(S), frames, film: S.film, attract, paused, running });
+  window.__probe = () => ({ ...where(S), frames, film: S.film, attract, paused, running, dpr: V.dpr });
   return load(wake).then(() => { loaded = true; if (REDUCED) { S.t = 5; S.mt = 2; label(); select(0); } wake(); });
 }
 export const ready = FILM ? film() : live();
