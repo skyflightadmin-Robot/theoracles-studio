@@ -223,6 +223,18 @@ h1, h2, h3 { font-weight: normal; margin: 0; }
 .price-card__list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .price-card__list li { position: relative; padding-left: 1.3rem; font-size: var(--text-body); line-height: 1.5; margin-bottom: 0.5rem; }
 .price-card__list li::before { content: "/"; position: absolute; left: 0; color: var(--color-vermillion-strong); }
+/* Pricing: one wide film on a clock vs twelve tall shorts on a calendar */
+.fmt { --fh: clamp(5rem, 8.5vw, 6.5rem); display: flex; align-items: flex-end; margin-bottom: 1.75rem; }
+.fmt p { font-family: var(--font-mono); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; color: var(--color-muted); margin: calc(1.4rem - 1em) 0 0; }
+.fmt i { display: block; background: var(--color-ink); border-bottom: 3px solid var(--color-vermillion); }
+.fmt--film > div { width: calc(var(--fh) * 16 / 9); }
+.fmt--film i { height: var(--fh); }
+.fmt--film p { display: flex; justify-content: space-between; }
+.fmt--shorts { gap: clamp(0.6rem, 1.6vw, 1.25rem); max-width: 32rem; }
+.fmt--shorts > div { flex: 1; }
+.fmt--shorts > div > div { display: flex; gap: 4px; }
+.fmt--shorts i { flex: 1; aspect-ratio: 9 / 16; }
+@media (min-width: 720px) { .fmt { height: calc(var(--fh) + 1.4rem); } }
 .price-note { font-family: var(--font-mono); font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); margin-top: 1.5rem; max-width: 52ch; line-height: 1.6; }
 
 /* ---- Sphere pitch: plain line, film, package + how it works --- */

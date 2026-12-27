@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Pricing — The Oracles"
-  description="How pricing works at The Oracles: pick a shoot, pick an edit, add a flat $100. A half day is $1,000, a single edit is $600, and a month of shorts is $1,000."
+  description="How pricing works at The Oracles: pick a shoot, pick an edit, add a flat $100. A half day is $1,000, a story film up to 5 minutes is $600, and a month of shorts is $1,000."
   path="/pricing"
 >
   <section class="vhero">
@@ -23,7 +23,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li>
         <p class="cap__num">[ 02 ]</p>
         <p class="sum__what"><span class="sum__op">+</span> An edit</p>
-        <p class="sum__note">A single edit or a month of shorts</p>
+        <p class="sum__note">One story film or a month of shorts</p>
       </li>
       <li>
         <p class="cap__num">[ 03 ]</p>
@@ -80,21 +80,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <h2 class="h2">Pick an <span class="accent">edit</span></h2>
     <div class="price-grid">
       <div class="price-card">
+        <div class="fmt fmt--film" aria-hidden="true">
+          <div>
+            <i></i>
+            <p><span>0:00</span><span>5:00</span></p>
+          </div>
+        </div>
         <p class="price-card__label">Single edit</p>
         <p class="price-card__price">$600</p>
-        <p class="price-card__unit">One story-driven video</p>
+        <p class="price-card__unit">One story film, up to 5 minutes</p>
         <ul class="price-card__list">
+          <li>A story-driven piece, told start to finish</li>
           <li>Roughly 12 hours of editing</li>
           <li>Copyright-cleared music &amp; sound</li>
-          <li>One story, cut to land</li>
           <li>Add three social cuts of the same film for $200</li>
         </ul>
       </div>
       <div class="price-card">
+        <div class="fmt fmt--shorts" aria-hidden="true">
+          {[1, 2, 3, 4].map((week) => (
+            <div>
+              <div><i></i><i></i><i></i></div>
+              <p>Wk {week}</p>
+            </div>
+          ))}
+        </div>
         <p class="price-card__label">A month of shorts</p>
         <p class="price-card__price">$1,000</p>
         <p class="price-card__unit">12 shorts, 3 a week</p>
         <ul class="price-card__list">
+          <li>Quick clips for the feed, one idea each</li>
           <li>Formatted 9:16 for social</li>
           <li>Cut from your film, or straight from the shoot</li>
           <li>Copyright-cleared music &amp; sound</li>
