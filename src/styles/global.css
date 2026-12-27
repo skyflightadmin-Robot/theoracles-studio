@@ -252,6 +252,30 @@ h1, h2, h3 { font-weight: normal; margin: 0; }
   .price-grid--three .price-card__price { font-size: clamp(2.25rem, 4vw, 3.5rem); }
 }
 
+/* ---- Pricing: shoot + edit + $100 = package ---------------- */
+.sum { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; }
+.sum li { border-top: 1px solid var(--color-hairline); padding: 1.25rem 0 1.5rem; }
+.sum .cap__num, .sum__note { margin: 0; }
+.sum__what { font-family: var(--font-display); text-transform: uppercase; line-height: 1.05; font-size: var(--text-h2); margin: 0.6rem 0 0.5rem; }
+.sum__op { color: var(--color-vermillion-strong); }
+@media (min-width: 640px) { .sum { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } }
+@media (min-width: 1100px) {
+  .sum { grid-template-columns: repeat(4, auto); justify-content: space-between; border-top: 1px solid var(--color-hairline); }
+  .sum li { border-top: 0; }
+  .sum__what { font-size: clamp(1.5rem, 2.3vw, 2.25rem); white-space: nowrap; }
+}
+.tally { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; max-width: 64rem; }
+.tally li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1.5rem; align-items: baseline; border-top: 1px solid var(--color-hairline); padding: 1.25rem 0; }
+.tally li:last-child { border-bottom: 1px solid var(--color-hairline); }
+.tally p { margin: 0; }
+.tally__name { grid-column: 1 / -1; font-size: var(--text-body); font-weight: 500; }
+.tally__math { font-family: var(--font-mono); font-size: var(--text-small); letter-spacing: 0.04em; color: var(--color-muted); }
+.tally__total { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1; }
+@media (min-width: 720px) {
+  .tally li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+  .tally__name { grid-column: auto; }
+}
+
 /* ---- Form ------------------------------------------------- */
 .form { max-width: 40rem; margin-top: 1rem; }
 .field { display: block; margin-bottom: 2.5rem; }

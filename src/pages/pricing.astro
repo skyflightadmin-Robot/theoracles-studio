@@ -4,25 +4,48 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Pricing — The Oracles"
-  description="How pricing works at The Oracles: every project quoted on its own, with a first-project offer. Tell us what you need and we'll give you one clear number."
+  description="How pricing works at The Oracles: pick a shoot, pick an edit, add a flat $100. A half day is $1,000, a single edit is $600, and a month of shorts is $1,000."
   path="/pricing"
 >
   <section class="vhero">
     <p class="eyebrow">Pricing</p>
     <h1 class="vhero__title">Simple and <span class="accent">honest.</span></h1>
-    <p class="vhero__sub">
-      Every project is quoted on its own, but most are built from two pieces:
-      a shoot day and an edit.
-    </p>
+    <p class="vhero__plain">You pay for a shoot, then an edit, plus a flat $100. That&rsquo;s your package.</p>
+  </section>
+
+  <section class="section section--pitch">
+    <ol class="sum">
+      <li>
+        <p class="cap__num">[ 01 ]</p>
+        <p class="sum__what">A shoot</p>
+        <p class="sum__note">Half day, full day or AI</p>
+      </li>
+      <li>
+        <p class="cap__num">[ 02 ]</p>
+        <p class="sum__what"><span class="sum__op">+</span> An edit</p>
+        <p class="sum__note">A single edit or a month of shorts</p>
+      </li>
+      <li>
+        <p class="cap__num">[ 03 ]</p>
+        <p class="sum__what"><span class="sum__op">+</span> $100</p>
+        <p class="sum__note">Flat fee, once per project</p>
+      </li>
+      <li>
+        <p class="cap__num">[ TOTAL ]</p>
+        <p class="sum__what"><span class="sum__op">=</span> Your package</p>
+        <p class="sum__note">One clear number</p>
+      </li>
+    </ol>
   </section>
 
   <section class="section rule-top">
-    <h2 class="h2">Cost to <span class="accent">shoot</span></h2>
-    <div class="price-grid">
+    <p class="cap__num">[ 01 ]</p>
+    <h2 class="h2">Pick a <span class="accent">shoot</span></h2>
+    <div class="price-grid price-grid--three">
       <div class="price-card">
-        <p class="price-card__label">Full day shoot</p>
-        <p class="price-card__price">$1,400</p>
-        <p class="price-card__unit">Up to 8 hours on-site</p>
+        <p class="price-card__label">Half day shoot</p>
+        <p class="price-card__price">$1,000</p>
+        <p class="price-card__unit">Up to 4 hours on-site</p>
         <ul class="price-card__list">
           <li>+ 2 hrs prep &amp; travel per crew member</li>
           <li>Camera and lighting included</li>
@@ -30,9 +53,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </ul>
       </div>
       <div class="price-card">
-        <p class="price-card__label">Half day shoot</p>
-        <p class="price-card__price">$1,000</p>
-        <p class="price-card__unit">Up to 4 hours on-site</p>
+        <p class="price-card__label">Full day shoot</p>
+        <p class="price-card__price">$1,400</p>
+        <p class="price-card__unit">Up to 8 hours on-site</p>
         <ul class="price-card__list">
           <li>+ 2 hrs prep &amp; travel per crew member</li>
           <li>Camera and lighting included</li>
@@ -53,7 +76,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </section>
 
   <section class="section rule-top">
-    <h2 class="h2">Create your <span class="accent">content</span></h2>
+    <p class="cap__num">[ 02 ]</p>
+    <h2 class="h2">Pick an <span class="accent">edit</span></h2>
     <div class="price-grid">
       <div class="price-card">
         <p class="price-card__label">Single edit</p>
@@ -63,19 +87,57 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <li>Roughly 12 hours of editing</li>
           <li>Copyright-cleared music &amp; sound</li>
           <li>One story, cut to land</li>
+          <li>Add three social cuts of the same film for $200</li>
         </ul>
       </div>
       <div class="price-card">
-        <p class="price-card__label">Social edits (×3)</p>
-        <p class="price-card__price">$200</p>
-        <p class="price-card__unit">Three short cuts</p>
+        <p class="price-card__label">A month of shorts</p>
+        <p class="price-card__price">$1,000</p>
+        <p class="price-card__unit">12 shorts, 3 a week</p>
         <ul class="price-card__list">
-          <li>3 hrs editing + 1 hr director review</li>
-          <li>Sized for social</li>
-          <li>Same story, made to scroll</li>
+          <li>Formatted 9:16 for social</li>
+          <li>Cut from your film, or straight from the shoot</li>
+          <li>Copyright-cleared music &amp; sound</li>
         </ul>
       </div>
     </div>
+  </section>
+
+  <section class="section rule-top">
+    <p class="cap__num">[ 03 ]</p>
+    <h2 class="h2">Add the flat <span class="accent">$100</span></h2>
+    <p class="lead measure" style="margin-top:1.5rem;">
+      Every project adds a flat $100 for production overhead: music, AI tools,
+      cloud and storage. It covers typical usage and it&rsquo;s itemized on every
+      invoice.
+    </p>
+  </section>
+
+  <section class="section rule-top">
+    <h2 class="h2">Add it <span class="accent">up</span></h2>
+    <ul class="tally">
+      <li>
+        <p class="tally__name">Half day + a month of shorts</p>
+        <p class="tally__math">$1,000 + $1,000 + $100</p>
+        <p class="tally__total">$2,100</p>
+      </li>
+      <li>
+        <p class="tally__name">Full day + a single edit</p>
+        <p class="tally__math">$1,400 + $600 + $100</p>
+        <p class="tally__total">$2,100</p>
+      </li>
+      <li>
+        <p class="tally__name">AI day + a single edit</p>
+        <p class="tally__math">$800 + $600 + $100</p>
+        <p class="tally__total">$1,500</p>
+      </li>
+      <li>
+        <p class="tally__name">Full day + both edits</p>
+        <p class="tally__math">$1,400 + $600 + $1,000 + $100</p>
+        <p class="tally__total">$3,100</p>
+      </li>
+    </ul>
+    <p class="price-note">The packages on our other pages are built from these same prices.</p>
   </section>
 
   <section class="section rule-top">
@@ -92,21 +154,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </ul>
       </div>
     </div>
-    <p class="price-note">
-      Every project adds a flat $100 production overhead (music, AI tools,
-      cloud, and storage) covering typical usage, itemized on every invoice.
-    </p>
   </section>
 
   <section class="section rule-top">
     <p class="lead measure">
       Something outside these packages? We&rsquo;ll gladly build a quote made
-      for your project, and ad-hoc work is billed at $50 an hour.
-    </p>
-    <p class="lead measure" style="margin-top:1rem;">
-      Don&rsquo;t see your project? Be the first story we tell in your world and
-      your first project is half price. Either way, the best next step is to
-      reach out.
+      for your project, and ad-hoc work is billed at $50 an hour. The best next
+      step is to reach out.
     </p>
     <a href="/contact" class="btn"><span>/ Let&rsquo;s talk</span><span aria-hidden="true">&rarr;</span></a>
   </section>
