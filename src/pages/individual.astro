@@ -1,24 +1,81 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+/* Sphere film: set a YouTube ID to show the embed above the package. Captions stay off by default: this film already shows its spoken lines on screen. */
+const FILM_ID = "9jD-fu3Sstw";
 ---
 
 <BaseLayout
-  title="Individual — Self Government · The Oracles"
-  description="Founder and candidate portraits, personal brand, memoir and testimony — character and conscience, the story you're living."
+  title="Testimony and personal-brand films in Colorado · The Oracles"
+  description="Testimony films for authors, counselors, speakers and ministry leaders on Colorado's Front Range. A half-day shoot, one story film, three social cuts. Starting at $1,900."
   path="/individual"
 >
   <section class="vhero">
     <p class="eyebrow"><span class="num">05</span> &nbsp; Individual</p>
     <h1 class="vhero__title">The person,<br />on the <span class="accent">record.</span></h1>
     <p class="law-line">Self Government</p>
-    <p class="vhero__sub">
-      Everything else begins with a person learning to govern themselves. Stories
-      that give us structure and direction are designed to see the self flourish.
+    <p class="vhero__plain">
+      Testimony films that let people hear your story before they meet you.
     </p>
-    <p class="sphere-block__work" style="margin-top:1.5rem;">Portraits · personal brand · testimony</p>
+    <p class="sphere-block__work" style="margin-top:1.25rem;">Portraits · personal brand · testimony · Colorado&rsquo;s Front Range</p>
+  </section>
+
+  <section class="section section--pitch">
+    {FILM_ID && (
+      <div class="tile__embed sphere-film">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${FILM_ID}?cc_lang_pref=en`}
+          title="Let the record show it — testimony films by The Oracles"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    )}
+
+    <div class="offer">
+      <div class="price-card">
+        <h2 class="price-card__label">Testimony film</h2>
+        <p class="price-card__from">Starting at</p>
+        <p class="price-card__price">$1,900</p>
+        <ul class="price-card__list">
+          <li>Half a day with you, up to 4 hours</li>
+          <li>Director, DP, camera and lighting</li>
+          <li>One story film, 1 to 3 minutes</li>
+          <li>Three short cuts for social</li>
+          <li>Copyright-cleared music and sound</li>
+        </ul>
+        <p class="price-note">A 50% deposit books your date.</p>
+        <p class="price-note" style="margin-top:0.5rem;">Extra half days are $1,000 each. Andy&rsquo;s and Pat&rsquo;s films, below, took several shoots.</p>
+        <a href="/contact" class="btn" style="margin-top:1.75rem;"><span>/ Tell your story</span><span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <div>
+        <p class="eyebrow" id="how">How it works</p>
+        <ol class="steps" aria-labelledby="how">
+          <li class="cap">
+            <p class="cap__num">[ 01 ]</p>
+            <h3 class="cap__title">The call</h3>
+            <p>Tell us your story and who needs to hear it. We find the part to film and plan the questions around it.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 02 ]</p>
+            <h3 class="cap__title">The shoot</h3>
+            <p>Half a day in your study, your shop or the place where it happened. We ask, you talk. No script to learn.</p>
+          </li>
+          <li class="cap">
+            <p class="cap__num">[ 03 ]</p>
+            <h3 class="cap__title">The edit</h3>
+            <p>One story film for your site, your book or your next talk. Three short cuts for social.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section class="section rule-top">
+    <p class="lead measure" style="margin-bottom:clamp(2.5rem,6vw,4.5rem);">
+      Everything else begins with a person learning to govern themselves. Stories
+      that give us structure and direction are designed to see the self flourish.
+    </p>
     <p class="eyebrow">Selected work</p>
     <div class="grid-work">
       <article>
@@ -32,6 +89,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Pastor&rsquo;s Monday — Colorado Chapter</h3>
+          <p class="tile__desc">Andy Stager takes pastors fly fishing every Monday so they get a real day off. He says why, rod in hand.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron</p>
         </div>
       </article>
@@ -46,6 +104,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="tile__meta">
           <h3 class="tile__title">Becoming Free — Invitation to Heal</h3>
+          <p class="tile__desc">Pat Knapp spent 14 years in an abusive religious group. From his own study, he invites others to begin recovery.</p>
           <p class="tile__credit">Dir. Dabraham · DP/Editor Aaron · Commissioned by Urban Skye</p>
         </div>
       </article>
@@ -67,6 +126,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   </section>
 
   <section class="section rule-top">
-    <a href="/contact" class="btn" style="margin-top:0;"><span>/ Tell your story</span><span aria-hidden="true">&rarr;</span></a>
+    <p class="lead measure">
+      Need a portrait or a personal-brand piece instead? We make those too. Tell
+      us where people will see it and we&rsquo;ll build a quote from our
+      <a href="/pricing">rate card</a>.
+    </p>
+    <a href="/contact" class="btn"><span>/ Tell your story</span><span aria-hidden="true">&rarr;</span></a>
   </section>
 </BaseLayout>
