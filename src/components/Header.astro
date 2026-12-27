@@ -2,8 +2,10 @@
 // Slash-nav header — five spheres · divider · About / Contact / Pricing.
 interface Props {
   path: string;
+  /** The home page: a "/ Let's talk" button in place of the year marker (styles in home-hero.css) */
+  talk?: boolean;
 }
-const { path } = Astro.props;
+const { path, talk = false } = Astro.props;
 const links = [
   { href: "/church", label: "Church" },
   { href: "/state", label: "State" },
@@ -16,7 +18,7 @@ const links = [
 ];
 ---
 
-<header class="site-header">
+<header class={talk ? "site-header site-header--talk" : "site-header"}>
   <div class="site-header__row">
     <a href="/" class="wordmark">The&nbsp;Oracles</a>
     <nav class="slash-nav" aria-label="Primary">
@@ -34,6 +36,6 @@ const links = [
         )
       }
     </nav>
-    <div class="year-marker"><span class="bracket-count">MMXXVI</span></div>
+    {talk ? <a class="talk" href="/contact">/ Let&rsquo;s talk</a> : <div class="year-marker"><span class="bracket-count">MMXXVI</span></div>}
   </div>
 </header>

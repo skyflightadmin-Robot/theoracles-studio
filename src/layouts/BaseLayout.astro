@@ -10,10 +10,12 @@ interface Props {
   /** Path with leading slash, e.g. "/church" — used for canonical + nav state */
   path: string;
   ogImage?: string;
+  /** Header with the "/ Let's talk" button (home page) */
+  talk?: boolean;
 }
 
 const SITE = "https://theoracles.studio";
-const { title, description, path, ogImage = "/og/default.jpg" } = Astro.props;
+const { title, description, path, ogImage = "/og/default.jpg", talk = false } = Astro.props;
 const canonical = SITE + (path === "/" ? "/" : path);
 ---
 
@@ -46,7 +48,7 @@ const canonical = SITE + (path === "/" ? "/" : path);
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
-    <Header path={path} />
+    <Header path={path} talk={talk} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

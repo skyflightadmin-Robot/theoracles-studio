@@ -1,0 +1,106 @@
+---
+// The home page's hero: five globes joined at one law. The scene is src/scripts/home-hero/main.js, loaded after the first paint.
+import "../styles/home-hero.css";
+
+/* The one list. The PRICE and the FILM are not here: they are read below from each sphere's own page, so they cannot drift.
+   pitch = the length of that page's pitch film; poster = its thumbnail. Change both when a film changes. */
+const SPHERES = [
+  { slug: "church", name: "Church", law: "Redemption & Revelation", two: ["Redemption &", "Revelation"], line: "Mission films for churches and ministries.", pitch: "0:53", poster: "/images/home/pitch-church.jpg" },
+  { slug: "state", name: "State", law: "We the People", two: ["We the", "People"], line: "Campaign spots, event films and issue explainers for candidates and causes.", pitch: "1:00", poster: "/images/home/pitch-state.jpg" },
+  { slug: "market", name: "Market", law: "A Collective Garden", two: ["A Collective", "Garden"], line: "One story film and a month of shorts for businesses.", pitch: "0:43", poster: "/images/home/pitch-market.jpg" },
+  { slug: "family", name: "Family", law: "Foundation of Society", two: ["Foundation", "of Society"], line: "Enrollment films for schools. Weddings.", pitch: "0:50", poster: "/images/home/pitch-family.jpg" },
+  { slug: "individual", name: "Individual", law: "Self Government", two: ["Self", "Government"], line: "Testimony and personal-brand films.", pitch: "0:54", poster: "/images/home/pitch-individual.jpg" },
+];
+
+const pages = import.meta.glob<string>("../pages/*.astro", { query: "?raw", import: "default", eager: true });
+
+/** A sphere page's lowest package price and its pitch film. Stops the build, naming the page, if any of it cannot be read. */
+function fromPage(slug: string) {
+  const file = `src/pages/${slug}.astro`;
+  const stop = (what: string): never => {
+    throw new Error(`Home page hero: could not find ${what} in ${file}. The home page takes its price and pitch film from there (see src/components/HomeHero.astro).`);
+  };
+  const raw = pages[`../pages/${slug}.astro`] ?? stop("the page");
+  const src = raw.replace(/<!--[\s\S]*?-->/g, "").replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, "");
+
+  const id = src.match(/const FILM_ID = "([\w-]{11})"/)?.[1] ?? stop('the pitch film (const FILM_ID = "…")');
+  const iframe = src.match(/<iframe[\s\S]*?>\s*<\/iframe>/)?.[0] ?? stop("the pitch film's iframe");
+  const query = iframe.match(/youtube-nocookie\.com\/embed\/\$\{FILM_ID\}((?:\?[^`"'\s]*)?)`/)?.[1] ?? stop("${FILM_ID} in the first iframe's src");
+  const title = iframe.match(/\stitle="([^"]+)"/)?.[1] ?? stop("the first iframe's title");
+
+  const cards = src.match(/class="[^"]*\bprice-card__price\b/g)?.length ?? 0;
+  const prices = [...src.matchAll(/class="[^"]*\bprice-card__price\b[^"]*"[^>]*>\s*\$([\d,]+)\s*</g)].map((m) => Number(m[1].replace(/,/g, "")));
+  if (!cards) stop("a price (price-card__price)");
+  if (prices.length !== cards || prices.some((p) => !p)) stop(`a plain dollar figure in every price-card__price (${prices.length} of ${cards} could be read)`);
+
+  return { price: `From $${Math.min(...prices).toLocaleString("en-US")}`, film: { id, query, title } };
+}
+
+const data = SPHERES.map((s) => ({ ...s, ...fromPage(s.slug) }));
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+<section class="globes" id="hero" aria-label="Where law and story meet">
+  <div class="intro">
+    <h1>Where law <br class="d-only" />and <br class="p-only" />story <br class="d-only" /><span class="accent">meet.</span></h1>
+    <p class="plain">Films for churches, campaigns, schools and businesses on Colorado&rsquo;s Front Range.</p>
+    <div class="actions">
+      <a class="btn" href="/contact">/ Tell us your story <svg class="ic" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      <a class="link-slash" id="find" href="#spheres">/ Find your sphere <svg class="ic ic--d" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0v14M1 9l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+  </div>
+  <div class="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
+  <p class="hud" id="hud"><span id="count">00</span> / 05<span class="sep"></span>Five spheres &middot; MMXXVI</p>
+  <div class="rail" id="rail" role="group" aria-label="The five spheres"></div>
+  <button type="button" class="tog" id="tog" aria-pressed="false">/ Pause<span class="d-only"> motion</span></button>
+  <p class="hint" id="hint"><span class="d-only">Drag to turn. Click a name.</span><span class="p-only">Swipe to turn &middot; Tap a name</span></p>
+  <div class="card" id="card" role="group" aria-label="The chosen sphere"></div>
+  <div class="player" id="player" hidden><button type="button" id="close" aria-label="Close the film">/ Close</button></div>
+  <div class="chip" id="tag" hidden></div>
+  <script type="application/json" id="hero-data" is:inline set:html={json} />
+  <noscript>
+    <style is:inline>
+      .globes { display: block !important; height: auto !important; }
+      .globes :is(.stage, .rail, .card, .hint, .hud, .tog) { display: none !important; }
+      .globes .intro { position: static !important; width: auto !important; padding: 1.5rem var(--space-gutter) 2.5rem !important; }
+      .globes .actions { display: flex !important; padding: 1.5rem 0 0 !important; }
+      .globes .actions :is(.btn, .link-slash) { margin: 0 !important; }
+    </style>
+  </noscript>
+</section>
+
+<script>
+  const hero = document.getElementById("hero")!;
+
+  /* "Find your sphere" glides down to the spheres section */
+  document.getElementById("find")!.addEventListener("click", (e) => {
+    const to = document.getElementById("spheres");
+    if (!to) return;
+    e.preventDefault();
+    to.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    to.tabIndex = -1;
+    to.style.outline = "none";
+    to.focus({ preventScroll: true });
+  });
+
+  /* The scene, after the first paint. Without WebGL 2 it is never fetched; if it fails, the headline and buttons stand alone. */
+  const webgl = () => {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2");
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      return !!gl;
+    } catch {
+      return false;
+    }
+  };
+  const painted = new Promise<void>((ok) => requestAnimationFrame(() => setTimeout(ok, 0)));
+  (window as any).ready = painted
+    .then(async () => {
+      if (!webgl()) return hero.classList.add("nogl");
+      await (await import("../scripts/home-hero/main.js")).ready;
+    })
+    .catch((e) => {
+      hero.classList.add("nogl");
+      console.warn("The home page scene did not start:", e);
+    });
+</script>

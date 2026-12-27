@@ -1,44 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeHero from "../components/HomeHero.astro";
 ---
 
 <BaseLayout
   title="The Oracles — where law and story meet"
   description="A studio where law and story meet. God's law orders every aspect of life — church, state, family, market, and the individual."
   path="/"
+  talk
 >
-  <link slot="head" rel="preload" as="image" href="/video/hero-reel-poster.jpg" />
-  <!-- ===== HERO — BTS reel behind the type ===== -->
-  <section class="home-hero">
-    <video
-      class="hero-reel"
-      autoplay
-      muted
-      loop
-      playsinline
-      aria-hidden="true"
-      poster="/video/hero-reel-poster.jpg"
-    >
-      <source src="/video/hero-reel.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-reel__scrim"></div>
-    <p class="hero-hud hero-hud--l"><span id="fps">00</span> fps</p>
-    <p class="hero-hud hero-hud--r">Showreel &middot; MMXXVI</p>
-    <button class="reel-toggle" id="reel-toggle" type="button" aria-pressed="false">/ Pause reel</button>
-
-    <div class="home-hero__inner">
-      <h1 class="home-hero__aim">Where&nbsp;law and story <span class="accent">meet.</span></h1>
-      <p class="home-hero__sub">
-        The Oracles is a studio. God&rsquo;s law orders every aspect of life —
-        the church, the state, the home, the market, the individual. The
-        Oracles is where law and story meet.
-      </p>
-      <p class="scroll-cue">Scroll to enter &darr;</p>
-    </div>
-  </section>
+  <!-- ===== HERO — five globes joined at one law ===== -->
+  <HomeHero />
 
   <!-- ===== SPHERES — cinematic media crossfade + mini-orbit index ===== -->
-  <section class="spheres" aria-label="Church, State, Family, Market, Individual">
+  <section class="spheres" id="spheres" aria-label="Church, State, Family, Market, Individual">
     <div class="orbit-col">
       <div class="media-stage">
         <img class="msphere on" data-i="0" src="/images/spheres/church.jpg" alt="Church — Redemption &amp; Revelation" />
@@ -229,44 +204,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
       render();
-
-      /* Respect reduced motion: don't autoplay the reel; snap fps to 30. */
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var reel = document.querySelector('.hero-reel');
-      if (reduce) {
-        if (reel && reel.pause) { reel.removeAttribute('autoplay'); reel.pause(); }
-      }
-
-      /* Pause/play control for the reel (WCAG 2.2.2). */
-      var toggle = document.getElementById('reel-toggle');
-      if (toggle && reel) {
-        toggle.addEventListener('click', function () {
-          if (reel.paused) {
-            reel.play();
-            toggle.textContent = '/ Pause reel';
-            toggle.setAttribute('aria-pressed', 'false');
-          } else {
-            reel.pause();
-            toggle.textContent = '/ Play reel';
-            toggle.setAttribute('aria-pressed', 'true');
-          }
-        });
-      }
-
-      /* Count the hero fps up 00 -> 30 once on load. */
-      var fpsEl = document.getElementById('fps');
-      if (fpsEl) {
-        if (reduce) {
-          fpsEl.textContent = '30';
-        } else {
-          var f = 0;
-          var iv = setInterval(function () {
-            f += 1;
-            fpsEl.textContent = (f < 10 ? '0' : '') + f;
-            if (f >= 30) clearInterval(iv);
-          }, 42);
-        }
-      }
     })();
   </script>
 </BaseLayout>
